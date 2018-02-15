@@ -1,4 +1,4 @@
-![](https://github.com/appanacca/porous_solvers_OF/blob/master/logo.eps)
+![](https://github.com/appanacca/porous_solvers_OF/blob/master/logo.png)
 
 # Porous OpenFOAM solver and utils
 

@@ -1,4 +1,4 @@
-[[logo.eps]]
+[[logo.png]]
 
 # Porous OpenFOAM solver and utils
 

@@ -62,3 +62,5 @@ Finally is possible to run the solver:
 and post process the result, have fun !
 
 ## Permeability computation for a fibrous REV
+
+This section explain how to setup and run the case in *cases/REV_tensorK_computation*

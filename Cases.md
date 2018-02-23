@@ -6,4 +6,8 @@ The boundary conditions and the geometry and mesh setup is trivial. Here I want 
 
 First of all we start by generating the mesh:
 
+'''bash
+>> blockMesh
+'''
+
 

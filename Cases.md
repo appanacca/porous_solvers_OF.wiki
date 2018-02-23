@@ -2,7 +2,15 @@
 
 The OF setup for the case described in this section is contained in the *cases/cavity_Re100_por08_Klinear* directory.
 This setup is intended to solve the trivial *cavity* problem but have the peculiarity to have a porous medium in the bottom part of the cavity.
-The boundary conditions and the geometry and mesh setup is trivial. Here I want to explain the specific setup needed for the porous domain.
+The boundary conditions and the geometry and mesh setup is trivial. Except for the definition of 5 new fields that needs to be defined in the 0 directory:
++ **reynolds** is the scalar pore Reynolds number
++ **porosity** is the scalar porosity field
++ **K** is the tensor permeability field
++ **angle_yx** is the scalar angle in degrees between the y and x component of the velocity in each cell
++ **angle_zx** same as above with z and x velocity components
+
+This fields are set and/or calculated automatically so the only things to do is to crate the proper file in the 0 directory, and since they are passive fields is possible to directly use *zeroGradient* as boundary condition for all the patch.
+Here I want to explain the specific setup needed for the porous domain.
 
 First of all we start by generating the mesh:
 
@@ -51,3 +59,6 @@ Finally is possible to run the solver:
  ```bash
 >> VANS_variabPor
 ```
+and post process the result, have fun !
+
+## Permeability computation for a fibrous REV

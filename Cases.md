@@ -56,11 +56,13 @@ Now if k_update=1 we need to extract the metamodel database:
 if not you can skip this last command.
 
 Finally is possible to run the solver:
- ```bash
+```bash
 >> VANS_variabPor
 ```
 and post process the result, have fun !
 
 ## Permeability computation for a fibrous REV
 
-This section explain how to setup and run the case in *cases/REV_tensorK_computation*
+This section explain how to setup and run the case in *cases/REV_tensorK_computation*, the case define a unitary reference volume (REV) for a staggered fibrous 3D porous medium. It solve in cascade a forced DNS with periodic boundary conditions and the 3 closure problems needed for each row of the permeability tensor.
+The setup rely on PyFOAM that is used to define and change easily the simulation parameters. I needed this extra level on top of the classical OF dictionaries because I had to build a database.
+

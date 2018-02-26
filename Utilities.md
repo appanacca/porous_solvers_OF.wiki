@@ -23,3 +23,5 @@ In our case the function set a linear profile through the interface with the wal
 ## set_K
 The same as the above utility but for the **K** field. It use the same concept (in fact the code is very similar), although here the loop is carried out only for the cells that have non null porosity.
 
+## scale_U
+It just read the velocity field and divide all its component by a scalar named **scale_F** that is defined in a new dictionary, *constant/scaleProperties*.

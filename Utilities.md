@@ -9,15 +9,14 @@ This map function is called **itf_function** and has the signature:
 ```c++
 template<typename T1, typename T2> 
 void itf_function(
-                  const double& itf_value, 
                   T1& cell_por_value,
                   const T2& cell_height,
+                  const double& itf_value, 
                   const double& por_max,
                   const double& len_ref
                  )
 ```
-which takes first the the **itf_value** that is a control parameter usable inside the function, then porous field and the cell center coordinates field and final some other control variables. 
-In this manner the user has the capacity to modify the field as he wish.
+which takes first the porous field and the cell center coordinates field and then **itf_value**, **por_max** and **len_ref** that are control parameters used inside the function and they are defined in the *transportProperties* file. In this manner the user has the capacity to modify the field as he wish.
 
 In our case the function set a linear profile through the interface with the wall normal component *y* of the cell center as control parameter.
 

@@ -16,7 +16,10 @@ The database search of the metamodel is implemented using the awsome [**nanoflan
 I a solver for the effective permeability tensor in porous media, based on the icoFoam solver.
 It represent a correction to the "classical" permeability tensor in presence of inertia.
 The solver solves one row of the tensor, and the parameter **delta_ij** decide wich one.
-For example if: delta_ij = (1 0 0) the solver output are the F_11, F_12, F13 components of the tensor.
+
+
+
+For example if: delta_ij = (1 0 0) the solver output are the H_11, H_12, H_13 components of the tensor.
 This parameter needs to be specified in the __constant/transportProperties__ dictionary of the case.
 
 ## ico_KFOAM

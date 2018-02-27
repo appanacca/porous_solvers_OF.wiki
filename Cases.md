@@ -66,3 +66,27 @@ and post process the result, have fun !
 This section explain how to setup and run the case in *cases/REV_tensorK_computation*, the case define a unitary reference volume (REV) for a staggered fibrous 3D porous medium. It solve in cascade a forced DNS with periodic boundary conditions and the 3 closure problems needed for each row of the permeability tensor.
 The setup rely on PyFOAM that is used to define and change easily the simulation parameters. I needed this extra level on top of the classical OF dictionaries because I had to build a database.
 
+So the overall case it's divided in 4 sub-cases:
++DNS: the direct numerical simulation with a volume force
++1_row: solves the closure problem for the first line of the permeability tensor, so the H_11, H_12 and H_13 components
++2_row: same as above for the second row
++3_row: same as above for the third row
+
+So I have collected all the operation to do in a bash script called **runme.sh** now I will explain it in more detail.
+First thing first, in order to automate the process I use the **pyFoamPrepareCase.py** script shipped with PyFOAM. It performs an expansion on some template dictionaries based on the information inside the file *DNS/parameters.basic* the here I report:
+
+```c++
+D3 	on; //3D simulation
+D2	off; //2D simulation
+theta 	45; //x-y angle of the volume force
+phi 	45; //x-z angle of the volume force
+g	386; //magnitude of the volume force
+porosity  0.6073009183;
+n_elem_mesh   50; //number of elements per side used in blockMesh
+nproc 20; //number of mpi process
+```
+This simple dictionary define the parameter for the specific simulation, as for example the 2 angles of the volume force, the magnitude of the same force, the porosity etc.
+In this manner all the dictionaries will be modified accordingly.
+
+
+

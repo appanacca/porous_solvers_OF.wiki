@@ -101,3 +101,4 @@ Once you have edited this file this is the procedure for the DNS:
 ```
 The only non trivial part are the use of the PyFOAM expansion, that remember ti starts also the mesh; and the scale_U utility call that is needed for dimensional reason of the created mesh.
 
+The rest of the procedure is listed in the file **runme.sh**.

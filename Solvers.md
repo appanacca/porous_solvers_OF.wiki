@@ -53,6 +53,17 @@ Info<< "Reading delta_ij\n" << endl;
 For example if: delta_ij = (1 0 0) the solver output are the H_11, H_12, H_13 components of the tensor.
 This parameter needs to be specified in the __constant/transportProperties__ dictionary of the case.
 
+The momentum equation is then modified to solve the new system of equations:
+```c++
+fvVectorMatrix DEqn(    // the temporal term is left for stability reason but at convergence it will be equal to zero        
+                    fvm::ddt(D)  
+                  + fvm::div(phiU*(nu/nu_fluid),D)
+	          - fvm::laplacian(nu,D)
+	          - delta_ij
+                   );
+```
+The field D here plays the role of the velocity in a classical NS solver.
+
 ## ico_KFOAM
 
-Is the same as the solver above but now the output tensor is the permeability tensor in the laminar regime without inertia.
+Is the same as the solver above but now the output tensor is the permeability tensor in the laminar regime without inertia. The solver above gives the same result at this one in the Stokes regime since the inertia term in this case will be tend to zero.
